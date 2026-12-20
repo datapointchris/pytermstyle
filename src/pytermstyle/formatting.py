@@ -100,8 +100,7 @@ BAR = '━' * 50
 # The roles that appear in nearly every CLI (commands, options, examples) get a
 # fixed color, so they become learnable across tools. App-specific headings
 # rotate through the rest of the palette by position, keeping adjacent sections
-# distinct without any screen choosing. A single fallback color would render a
-# screen of app-specific sections monochrome.
+# distinct without any screen choosing.
 #
 # The examples title also sets its rows in the command color, in flush_rows.
 EXAMPLES_SECTION = 'examples'

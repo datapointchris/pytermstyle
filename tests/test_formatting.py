@@ -111,7 +111,7 @@ def test_section_colors_are_case_insensitive():
 
 
 def test_app_specific_sections_rotate_so_neighbours_differ():
-    """A single fallback color rendered an all-app-specific screen monochrome."""
+    """An app-specific section takes its color from its position, so adjacent ones differ."""
     rotated = [formatting.section_color('Whatever', index) for index in range(4)]
     assert rotated[0] != rotated[1] != rotated[2]
     assert rotated[3] == rotated[0], 'the rotation is three long and wraps'
