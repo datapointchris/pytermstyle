@@ -272,13 +272,9 @@ def test_rows_still_align_when_color_is_off(monkeypatch, capsys):
 
 
 # The flat names on the package and the formatting module behind them are the
-# public contract. A name dropped from __init__ fails a consumer at import,
-# before any of its call sites runs. These tests catch the drop here instead.
-
-
-def test_every_exported_name_actually_resolves():
-    missing = [name for name in pytermstyle.__all__ if not hasattr(pytermstyle, name)]
-    assert not missing, f'declared in __all__ but not importable: {missing}'
+# public contract. A name dropped from formatting.__all__ fails a consumer at
+# import, before any of its call sites runs. These tests catch the drop here
+# instead.
 
 
 def test_the_names_a_consuming_cli_imports_are_all_exported():

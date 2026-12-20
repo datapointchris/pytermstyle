@@ -169,7 +169,7 @@ print(f'{CYAN}Snapshots{RESET}')                # or interpolate the constants d
 header('Snapshots')                             # a cyan bar, the title, a bar, a blank line
 ```
 
-`__all__` in `src/pytermstyle/__init__.py` lists every color constant, and the lowercase helpers
+`__all__` in `src/pytermstyle/formatting.py` lists every color constant, and the lowercase helpers
 that wrap text in one. Each helper is `paint(color, text)`. `COLOR` and `BAR` sit beside the
 constants and are not colors. `BAR`, the rule `header` draws, never blanks.
 

@@ -52,6 +52,40 @@ import os
 import shutil
 import sys
 
+# The package re-exports exactly these names flat. When this module never
+# defines a listed name, importing the package fails.
+__all__ = [
+    'CYAN',
+    'YELLOW',
+    'GREEN',
+    'RED',
+    'BLUE',
+    'MAGENTA',
+    'WHITE',
+    'COMMAND',
+    'BOLD',
+    'RESET',
+    'BAR',
+    'COLOR',
+    'color_enabled',
+    'paint',
+    'cyan',
+    'green',
+    'yellow',
+    'red',
+    'blue',
+    'magenta',
+    'bold',
+    'clip',
+    'header',
+    'help_header',
+    'help_usage',
+    'help_section',
+    'help_row',
+    'help_text',
+    'help_end',
+]
+
 
 def color_enabled(stream=None) -> bool:
     """Whether escape sequences will be seen by anything that can render them.
