@@ -199,11 +199,17 @@ def bold(text: str) -> str:
     return paint(BOLD, text)
 
 
+def _boxed_title(text: str) -> None:
+    """Draw the boxed title, a cyan bar, the text and a bar, that both headers share."""
+    _write(f'{CYAN}{BAR}{RESET}')
+    _write(f'{CYAN} {text}{RESET}')
+    _write(f'{CYAN}{BAR}{RESET}')
+
+
 def header(title: str) -> None:
     """Print a boxed section header (bar, title, bar, trailing blank line)."""
-    _write(f'{CYAN}{BAR}{RESET}')
-    _write(f'{CYAN} {title}{RESET}')
-    _write(f'{CYAN}{BAR}{RESET}\n')
+    _boxed_title(title)
+    _write()
 
 
 def clip(text: str, used: int) -> str:
@@ -229,9 +235,7 @@ def help_header(name: str, tagline: str = '') -> None:
     global section_index
     section_index = 0
     _write()
-    _write(f'{CYAN}{BAR}{RESET}')
-    _write(f'{CYAN} {name}{RESET}')
-    _write(f'{CYAN}{BAR}{RESET}')
+    _boxed_title(name)
     if tagline:
         _write(tagline)
 
