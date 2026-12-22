@@ -219,8 +219,9 @@ task lint     # ruff format check, ruff, mypy, bandit; writes no file
 task format   # ruff format and autofix
 ```
 
-The pre-commit hooks gate each commit, and CI runs the same hooks plus pytest on every pull
-request. Among them are the ruff format check, ruff and mypy. Ruff carries the flake8-bandit rules
+The pre-commit hooks gate each commit. On every pull request CI runs pytest and the same hooks,
+except refcheck and the two commit-message hooks, `conventional-pre-commit` and `no-ci-skip-marker`.
+The ruff format check, ruff and mypy run in both places. Ruff carries the flake8-bandit rules
 `pyproject.toml` selects by name. Bandit itself runs only under `task lint`, so nothing fails a
 commit or a pull request on a bandit finding.
 
