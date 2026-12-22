@@ -61,8 +61,9 @@ pytest captures stdout with an object that is not a terminal, so the palette res
 strings. `tests/conftest.py` sets `FORCE_COLOR` before any test module imports pytermstyle. Without
 it, `row.startswith(formatting.CYAN)` is true of every string.
 
-- Every grammar test calls `reset_help_state()` first. The module globals carry from one test into
-  the next.
+- Every grammar test starts from clean state, because the module globals carry from one test into
+  the next. It calls `reset_help_state()` first, or reloads `formatting`, which rebinds the same
+  globals.
 - A test of the colorless palette reloads `formatting` under `NO_COLOR`, through
   `reloaded_without_color`. It reloads again on the way out, through `restore_color`.
 - Such a test asserts through the reloaded module. The flat names on the package were bound at first
