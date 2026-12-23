@@ -176,8 +176,8 @@ constants and are not colors. `BAR`, the rule `header` draws, never blanks.
 
 The color decision is made once, at import, in this order:
 
-1. `NO_COLOR` set: off.
-2. `FORCE_COLOR` set: on.
+1. `NO_COLOR` set to a non-empty value: off.
+2. `FORCE_COLOR` set to a non-empty value: on.
 3. `TERM=dumb`: off.
 4. Otherwise: on when stdout is a terminal.
 
