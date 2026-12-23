@@ -20,9 +20,10 @@ The help grammar mirrors ``formatting.sh`` function for function, so a
     help_end()
 
 ``help_row`` buffers rather than printing, so the flush can size the description
-column from the longest row in the section. No call site passes a width or a
-color. Close a screen with ``help_end``, and use ``help_text`` rather than
-``print`` for prose between rows so pending rows flush ahead of it.
+column from the longest buffered row. No call site passes a width or a color.
+Close a screen with ``help_end``, and use ``help_text`` rather than ``print`` for
+prose between rows so pending rows flush ahead of it. Rows on either side of a
+``help_text`` are therefore sized separately, even within one section.
 
 There is deliberately no ``dim``. Faint text is unreadable on many terminal
 themes, so emphasis is ``bold`` or a palette color.

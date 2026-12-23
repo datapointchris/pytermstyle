@@ -131,9 +131,10 @@ help_end()                               # flushes, resets the section state, an
 ```
 
 `help_row` buffers instead of printing. The next `help_section`, `help_text` or `help_end` flushes
-the buffer. The flush sizes the description column from the longest name and args in the section,
-plus two spaces. Print prose between rows with `help_text` rather than `print`. A bare `print`
-lands above the rows still in the buffer.
+the buffer. The flush sizes the description column from the longest name and args among the buffered
+rows, plus two spaces. Print prose between rows with `help_text` rather than `print`. A bare `print`
+lands above the rows still in the buffer. The rows before a `help_text` and the rows after it are
+sized separately, so their descriptions can start at different columns within one section.
 
 The width is measured on the uncolored text, and the color goes on afterwards, so the columns align
 the same with color on or off. The width counts code points. A wide character, such as CJK or an
