@@ -35,8 +35,8 @@ state in module-level globals, so two screens rendered concurrently in one
 process would interleave. Every consumer is a one-shot CLI rendering a single
 screen, which is what makes the globals affordable, and the alternative — a
 ``Screen`` object respelled at every call site — costs the grammar the prose-like
-reading that is its whole appeal, and forks the API away from the bash and Go
-counterparts. Tests that render several screens reset the state between them.
+reading that is its whole appeal, and forks the API away from ``formatting.sh``.
+Tests that render several screens reset the state between them.
 
 **The palette is resolved once, at import.** ``COLOR = color_enabled()`` runs on
 import, so ``NO_COLOR`` set afterwards has no effect: set it, or ``FORCE_COLOR``,
