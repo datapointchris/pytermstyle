@@ -216,15 +216,14 @@ back to 80 columns.
 ```bash
 task setup    # uv sync: the virtualenv, from uv.lock
 task test     # pytest
-task lint     # ruff format check, ruff, mypy, bandit; writes no file
+task lint     # ruff format check, ruff, mypy; writes no file
 task format   # ruff format and autofix
 ```
 
 The pre-commit hooks gate each commit. On every pull request CI runs pytest and the same hooks,
 except refcheck and the two commit-message hooks, `conventional-pre-commit` and `no-ci-skip-marker`.
 The ruff format check, ruff and mypy run in both places. Ruff carries the flake8-bandit rules
-`pyproject.toml` selects by name. Bandit itself runs only under `task lint`, so nothing fails a
-commit or a pull request on a bandit finding.
+that `pyproject.toml` selects by name.
 
 python-semantic-release cuts each tag from the conventional commits on `main`, after the validate
 workflow passes. Nothing is tagged by hand. The `publish` job then builds the tag and uploads it to
