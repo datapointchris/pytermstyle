@@ -23,14 +23,6 @@ def plain(captured: str) -> str:
     return ANSI.sub('', captured).rstrip('\n')
 
 
-def reset_help_state() -> None:
-    """The grammar keeps module-level section state, so a screen left half-open by
-    one test would color the next one's first section wrong."""
-    formatting.pending_rows.clear()
-    formatting.section_title = ''
-    formatting.section_index = 0
-
-
 def test_clip_leaves_text_that_fits(monkeypatch):
     monkeypatch.setenv('COLUMNS', '80')
     assert formatting.clip('short', 10) == 'short'
@@ -50,7 +42,7 @@ def test_clip_gives_up_rather_than_emit_a_bare_ellipsis(monkeypatch):
 
 
 def test_help_rows_align_their_descriptions(capsys):
-    reset_help_state()
+    formatting.reset_help_state()
     formatting.help_section('Commands')
     formatting.help_row('short', '', 'first')
     formatting.help_row('a-much-longer-name', '<arg>', 'second')
@@ -63,7 +55,7 @@ def test_help_rows_align_their_descriptions(capsys):
 def test_help_row_args_share_the_name_column(capsys):
     """The args are uncolored but sit inside the padded column, so a row with args
     must not push its description past a row without them."""
-    reset_help_state()
+    formatting.reset_help_state()
     formatting.help_section('Commands')
     formatting.help_row('name', '<arg>', 'described')
     formatting.help_end()
@@ -74,7 +66,7 @@ def test_help_row_args_share_the_name_column(capsys):
 
 
 def test_help_row_without_a_description_has_no_trailing_padding(capsys):
-    reset_help_state()
+    formatting.reset_help_state()
     formatting.help_section('Commands')
     formatting.help_row('bare')
     formatting.help_end()
@@ -86,7 +78,7 @@ def test_help_row_without_a_description_has_no_trailing_padding(capsys):
 def test_help_text_flushes_pending_rows_first(capsys):
     """Rows buffer until flush, so prose printed between them would otherwise
     appear above rows that were declared before it."""
-    reset_help_state()
+    formatting.reset_help_state()
     formatting.help_section('Commands')
     formatting.help_row('a-row', '', 'described')
     formatting.help_text('  some prose')
@@ -120,7 +112,7 @@ def test_app_specific_sections_rotate_so_neighbours_differ():
 def test_examples_rows_use_the_command_color(capsys):
     """An example is something you would type, so it reads as a command rather
     than as a listing name."""
-    reset_help_state()
+    formatting.reset_help_state()
     formatting.help_section('Examples')
     formatting.help_row('some command', '', 'does a thing')
     formatting.help_end()
@@ -130,7 +122,7 @@ def test_examples_rows_use_the_command_color(capsys):
 
 
 def test_help_end_resets_state_for_the_next_screen(capsys):
-    reset_help_state()
+    formatting.reset_help_state()
     formatting.help_section('Examples')
     formatting.help_row('x', '', 'y')
     formatting.help_end()
@@ -296,10 +288,3 @@ def test_the_names_a_consuming_cli_imports_are_all_exported():
         'yellow',
     }
     assert required <= set(pytermstyle.__all__)
-
-
-def test_the_module_stays_reachable_for_state_resets():
-    """Tests in consuming repos reach formatting.pending_rows to reset the help
-    grammar between screens, so the module path is part of the contract too."""
-    assert isinstance(pytermstyle.formatting.pending_rows, list)
-    assert isinstance(pytermstyle.formatting.section_index, int)

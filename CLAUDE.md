@@ -44,9 +44,6 @@ module globals, which the case against a `Screen` object rules out.
 - **Every name in `__all__`, imported flat.** A dropped name fails a consumer at import, before any
   call site runs. `test_the_names_a_consuming_cli_imports_are_all_exported` lists one consuming
   CLI's imports by hand, so dropping one fails here first.
-- **`pytermstyle.formatting` and its globals `pending_rows`, `section_title` and `section_index`.**
-  A consumer's tests reset them between screens. Renaming one breaks those tests with `__all__`
-  unchanged.
 - **The palette constants are plain strings, fixed at import.** `NO_COLOR` or `FORCE_COLOR` set
   after import has no effect. Why a lazy or callable palette is ruled out is in `formatting.py`'s
   module docstring, under "The palette is resolved once, at import".
@@ -62,8 +59,8 @@ strings. `tests/conftest.py` sets `FORCE_COLOR` before any test module imports p
 it, `row.startswith(formatting.CYAN)` is true of every string.
 
 - Every grammar test starts from clean state, because the module globals carry from one test into
-  the next. It calls `reset_help_state()` first, or reloads `formatting`, which rebinds the same
-  globals.
+  the next. It calls `formatting.reset_help_state()` first, or reloads `formatting`, which rebinds
+  the same globals. `reset_help_state` is the one site that lists that state.
 - A test of the colorless palette reloads `formatting` under `NO_COLOR`, through
   `reloaded_without_color`. It reloads again on the way out, through `restore_color`.
 - Such a test asserts through the reloaded module. The flat names on the package were bound at first

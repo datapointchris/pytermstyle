@@ -8,11 +8,10 @@ Names are re-exported flat, because that is how every call site spells them::
 
     from pytermstyle import bold, cyan, help_header, help_row
 
-``formatting.__all__`` declares which names those are. The module itself stays
-reachable as ``from pytermstyle import formatting`` for tests, which reset the
-help grammar's module-level state between screens. See ``formatting`` for the
-two deliberate constraints: one help screen per process, and a palette resolved
-once at import.
+``formatting.__all__`` declares which names those are. A test that renders
+several screens calls ``reset_help_state`` between them. See ``formatting`` for
+the two deliberate constraints: one help screen per process, and a palette
+resolved once at import.
 """
 
 from pytermstyle import formatting

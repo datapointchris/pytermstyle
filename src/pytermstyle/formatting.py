@@ -36,7 +36,7 @@ process would interleave. Every consumer is a one-shot CLI rendering a single
 screen, which is what makes the globals affordable, and the alternative — a
 ``Screen`` object respelled at every call site — costs the grammar the prose-like
 reading that is its whole appeal, and forks the API away from ``formatting.sh``.
-Tests that render several screens reset the state between them.
+Tests that render several screens call ``reset_help_state`` between them.
 
 **The palette is resolved once, at import.** ``COLOR = color_enabled()`` runs on
 import, so ``NO_COLOR`` set afterwards has no effect: set it, or ``FORCE_COLOR``,
@@ -85,6 +85,7 @@ __all__ = [
     'help_row',
     'help_text',
     'help_end',
+    'reset_help_state',
 ]
 
 
@@ -233,8 +234,7 @@ def section_color(title: str, index: int = 0) -> str:
 
 def help_header(name: str, tagline: str = '') -> None:
     """Open a help screen. Blank line leads, matching formatting.sh's print_header."""
-    global section_index
-    section_index = 0
+    reset_help_state()
     _write()
     _boxed_title(name)
     if tagline:
@@ -272,11 +272,22 @@ def help_text(*lines: str) -> None:
 
 
 def help_end() -> None:
-    global section_title, section_index
     flush_rows()
+    reset_help_state()
+    _write()
+
+
+def reset_help_state() -> None:
+    """Discard any buffered rows and forget the current section.
+
+    The one place that knows every piece of the grammar's state. ``help_header``
+    and ``help_end`` call it, and so does a test that renders several screens in
+    one process.
+    """
+    global section_title, section_index
+    pending_rows.clear()
     section_title = ''
     section_index = 0
-    _write()
 
 
 def flush_rows() -> None:

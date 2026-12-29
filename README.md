@@ -148,17 +148,16 @@ Examples print in the command color, because an example is a command to type.
 
 There is no `dim`. It is unreadable on many terminal themes.
 
-**One help screen per process.** The grammar keeps its state in three module globals of
-`pytermstyle.formatting`: `pending_rows`, `section_title` and `section_index`. Two screens rendered
-at once in one process interleave. A one-shot CLI renders one screen, so there the constraint never
+**One help screen per process.** The grammar keeps its buffered rows and section state in module
+globals of `pytermstyle.formatting`. Two screens rendered at once in one process interleave. A one-shot CLI renders one screen, so there the constraint never
 binds. A `Screen` object would respell every call as `screen.help_row`. That costs the grammar its
 prose-like reading and forks the API from `formatting.sh`, which this mirrors function for function.
 gotermstyle does keep the same state on a `Screen`, because Go runs its tests in one process and
 its programs concurrently.
 
-A consumer's test that renders several screens resets those three globals between them. Their names
-are part of the public contract beside `__all__`, so renaming one breaks that test with `__all__`
-unchanged.
+A test that renders several screens in one process calls `reset_help_state()` between them. It
+discards any buffered rows and forgets the current section. `help_header` and `help_end` call it
+too, so a screen that a test left half-open never colors the next one's first section.
 
 ## The palette — plain strings, resolved once at import
 
